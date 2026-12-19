@@ -13,7 +13,9 @@ written into the transcript at the same point:
 ... khi mà mình [laughter] không trả lời được câu chuyện ...
 ```
 
-This repository holds code only. No audio, datasets, model weights or results are included.
+This repository holds the code and a text-only release of VC7 ([`data/`](data/)): the list of source
+viVoice rows to download, plus each row's tags, clip, insertion point and split. No audio, model
+weights or results are included.
 
 ## Repository layout
 
@@ -21,6 +23,7 @@ This repository holds code only. No audio, datasets, model weights or results ar
 |---|---|---|
 | [`crawl/`](crawl/) | Crawl | Builds the clip pool: cuts non-verbal events out of FSD50K and NonVerbalSpeech-38K, locates them in time (FlexSED, Qwen3-ForcedAligner), and keeps only clean, isolated events. |
 | [`process/`](process/) | Crawl + process | The data pipeline (`para_synth`). Also holds the scripts that fetch the source data: `scripts/fetch_vivoice_rows.py` (viVoice rows from Hugging Face), `scripts/download_vocalsound.sh` and `scripts/extract_nonspeech7k.py`. |
+| [`data/`](data/) | Release | VC7 without audio: `vivoice_rows.jsonl` (source rows, input to `fetch_vivoice_rows.py --export`) and `vc7_recipe.jsonl` (how each row was made). `data/README.md` explains how to rebuild. |
 | [`train_eval/`](train_eval/) | Dataset build, training, evaluation | Builds VC7 and VC7-raw, fine-tunes both models and scores them. |
 | [`vivoice_para/report_vc7/`](vivoice_para/report_vc7/) | EDA | The exploratory data analysis of VC7 behind the report's data chapter. |
 
@@ -53,6 +56,7 @@ viVoice rows -> pause detection -> tag selection -> clip selection -> voice conv
    the `_raw` configs build the as-recorded twin, VC7-raw. `process/docs/METHOD.md` describes each step.
 3. **Dataset build.** `train_eval/vc7_build.sh` and `vc7_build.py` rerun the tag position check,
    balance the seven classes and write `omnivoice/{vc7,vc7raw}/{train,dev}.jsonl`.
+   `train_eval/export_vc7_release.py` writes the text release in `data/`.
 4. **EDA.** `vivoice_para/report_vc7/generate_report.py` and `dataset_metrics.py` compute the corpus
    statistics, audio quality, WER against the source, tag positions, clip reuse and gender match;
    `plot_hours_pie.py` draws the class pie.

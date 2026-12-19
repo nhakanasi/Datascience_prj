@@ -6,6 +6,7 @@
 !/process/
 !/train_eval/
 !/vivoice_para/
+!/data/
 /vivoice_para/*
 !/vivoice_para/report_vc7/
 /vivoice_para/report_vc7/*
