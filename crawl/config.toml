@@ -1,0 +1,17 @@
+# Settings for download.py and extract.py. Relative paths resolve against this file's directory;
+# on the server point them at the data volume (absolute paths are fine).
+[paths]
+nvs38k_dir = "data/raw"         # local NVS-38K copy, searched recursively: the dataset repo's .parquet
+                                # shards, or the .arrow files of datasets' save_to_disk or cache
+fsd50k_dir = "data/fsd50k"      # FSD50K: labels/, metadata/, clips/{dev,eval}/
+audio_dir = "out/audio_16k"     # accepted clips, 16 kHz, VocalSound naming u<spk>_<take>_<class>.wav
+rejected_dir = "out/rejected"   # rejected clips, only written with --keep-rejected
+metadata_dir = "out/metadata"   # <source>.jsonl (VocalSound split format) and qc/<source>/
+flexsed_dir = "third_party/FlexSED"  # FlexSED model code (bundled)
+
+# Model weights. A local directory (a file for flexsed_ckpt) loads offline; a Hugging Face id is
+# downloaded into HF_HOME on first use, and an empty flexsed_ckpt into TORCH_HOME.
+[models]
+aligner = "C:/Users/Admin/.cache/huggingface/hub/models--Qwen--Qwen3-ForcedAligner-0.6B/snapshots/c7cbfc2048c462b0d63a45797104fc9db3ad62b7"  # Qwen/Qwen3-ForcedAligner-0.6B (original layout, loaded by qwen-asr)
+asr = "C:/Users/Admin/.cache/huggingface/hub/models--Qwen--Qwen3-ASR-0.6B/snapshots/5eb144179a02acc5e5ba31e748d22b0cf3e303b0"  # Qwen/Qwen3-ASR-1.7B or -0.6B (original layout)
+flexsed_ckpt = "C:/Users/Admin/.cache/torch/hub/checkpoints/flexsed_as.pt"  # FlexSED's flexsed_as.pt

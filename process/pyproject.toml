@@ -1,0 +1,51 @@
+[project]
+name = "para-synth"
+version = "0.1.0"
+description = "Seed-VC x VocalSound paralinguistic injection pipeline for Vietnamese speech data"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+    "numpy<2",
+    "soundfile",
+    "torch",
+    "torchaudio",
+    # 4.57.6 exactly, because that is what qwen-asr (the [qwen3] extra) pins and what
+    # Qwen3-ForcedAligner-0.6B needs: its config.json declares model_type "qwen3_asr",
+    # unknown to older releases. Declaring anything else here makes `pip install -e .`
+    # silently downgrade a working environment — 4.39.3 lacks
+    # transformers.integrations.use_kernel_forward_from_hub, so the qwen_asr import dies
+    # and the align chain drops to MMS. Seed-VC runs fine on 4.57.6 (verified end-to-end).
+    "transformers==4.57.6",
+    "protobuf>=3.20.0,<4.0.0",
+    "pandas",
+    "pyyaml",
+    "requests",
+]
+
+[project.optional-dependencies]
+# Qwen3-ASR / Qwen3-ForcedAligner (para_synth/asr.py, para_synth/align/qwen3.py)
+qwen3 = ["qwen-asr"]
+# Tagging (para_synth/tagging.py) needs no extra: it POSTs to a locally served Qwen3-Omni
+# over vLLM's OpenAI-compatible HTTP endpoint, and `requests` is already a core dependency.
+# Better resampling (audio_utils.py falls back to torchaudio/numpy without it)
+audio-extra = ["soxr"]
+# Vietnamese romanization for the MMS_FA fallback aligner (para_synth/align/mms.py)
+mms = ["uroman"]
+# Silero VAD, used to keep the splice out of mid-utterance (para_synth/vad.py). Optional:
+# without it vad.backend falls back to the energy detector, which is weaker at telling a
+# breath from speech. The package bundles its own weights, so it needs no download.
+vad = ["silero-vad>=5"]
+# NISQA quality filter, the `filter` stage (para_synth/nisqa.py). Optional because nothing
+# else needs it, and because the model weights torchmetrics fetches are CC BY-NC-SA 4.0
+# (non-commercial) — see the licence note in configs/default.yaml.
+nisqa = ["torchmetrics>=1.5", "librosa", "requests"]
+
+[project.scripts]
+para-synth = "para_synth.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["para_synth*"]

@@ -1,0 +1,20 @@
+# Whitelist: only the project code is tracked; data, audio, models and the old VieSpeaker files stay local.
+/*
+!/.gitignore
+!/README.md
+!/crawl/
+!/process/
+!/train_eval/
+!/vivoice_para/
+/vivoice_para/*
+!/vivoice_para/report_vc7/
+/vivoice_para/report_vc7/*
+!/vivoice_para/report_vc7/*.py
+
+__pycache__/
+*.pyc
+.env
+*.wav
+*.flac
+*.pt
+!/crawl/nvv/clap_embedding/*.pt

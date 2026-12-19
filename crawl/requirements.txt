@@ -1,0 +1,12 @@
+# Python >= 3.11 (tomllib; qwen-asr recommends 3.12). Install the torch build matching the server's CUDA first.
+numpy
+scipy
+soundfile
+pyarrow
+huggingface_hub
+torch
+qwen-asr  # Qwen3-ASR and Qwen3-ForcedAligner, as in Para; pins transformers==4.57.6
+# FlexSED model code (third_party/FlexSED)
+torchaudio
+einops
+pyyaml

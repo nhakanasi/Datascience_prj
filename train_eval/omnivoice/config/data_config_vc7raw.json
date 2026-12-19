@@ -1,0 +1,4 @@
+{
+    "train": [{"language_id": "vi", "manifest_path": ["D:/Code/Datascience/para_tts/omnivoice/vc7raw/tokens/train/data.lst"], "repeat": 1}],
+    "dev": [{"language_id": "vi", "manifest_path": ["D:/Code/Datascience/para_tts/omnivoice/vc7raw/tokens/dev/data.lst"], "repeat": 1}]
+}
